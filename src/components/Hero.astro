@@ -1,0 +1,38 @@
+---
+const trio = ["frutilla", "sandia", "pina"];
+---
+<header>
+  <h1><span class="rosa">¡Squishies</span><span class="amarillo">de verano!</span></h1>
+  <p class="promesa">¡De una hoja de papel a una tarde bomba💣 sin pantallas!</p>
+  <p class="que">18 diseños en PDF para imprimir, rellenar y apretar</p>
+
+  <div class="trio">
+    {trio.map((d) => <img src={`/s/${d}.png`} alt={`Squishy de ${d}`} />)}
+  </div>
+
+  <a class="btn" href="#precio">¡Los quiero por <span class="precio-actual">$4.900</span>!</a>
+
+  <ul>
+    <li>⚡ Te llega al mail al aprobarse el pago</li>
+    <li>🎁 2 bonos incluidos</li>
+    <li>✅ Pago único</li>
+  </ul>
+</header>
+
+<style>
+  header { position: relative; padding-bottom: 5rem; }
+  header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30px; background: radial-gradient(circle at 30px 30px, #fff8ec 30px, transparent 31px) 0 0 / 60px 30px repeat-x; }
+  h1 { font-size: clamp(3.2rem, 14vw, 7rem); }
+  h1 span { display: block; }
+  .rosa { color: #f7358c; }
+  .amarillo { color: #ffd60a; }
+  .promesa { max-width: 620px; margin: 1.2rem auto 0; font-size: clamp(1.6rem, 6vw, 2.4rem); font-weight: 800; line-height: 1.1; }
+  .que { display: inline-block; margin-top: 1rem; padding: .4rem 1.2rem; background: #fff8ec; border: 3px solid #15213a; border-radius: 2rem; font-weight: 700; }
+  .trio { display: flex; justify-content: center; align-items: center; max-width: 700px; margin: 2rem auto; }
+  .trio img { width: 33%; max-height: 260px; object-fit: contain; animation: flotar 3s ease-in-out infinite alternate; }
+  .trio img:nth-child(2) { scale: 1.12; z-index: 1; animation-delay: -1.5s; }
+  .trio img:nth-child(3) { animation-delay: -.7s; }
+  @keyframes flotar { from { translate: 0 -8px; rotate: -3deg; } to { translate: 0 8px; rotate: 3deg; } }
+  ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.2rem; list-style: none; padding: 0; margin-top: 1.5rem; font-size: 1rem; font-weight: 700; }
+  @media (prefers-reduced-motion: reduce) { .trio img { animation: none; } }
+</style>

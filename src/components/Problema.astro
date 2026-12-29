@@ -1,0 +1,29 @@
+---
+const casos = [
+  ["pulpo", "¿Horas con el celular?", "Acá las manos están ocupadas pintando, recortando y apretando."],
+  ["sol", "¿“Me aburro” antes del mediodía?", "Tenés 18 diseños para ir sacando de a uno."],
+  ["cangrejo", "¿Querés un rato juntos?", "Vos recortás, ellos rellenan, y la charla sale sola."],
+];
+---
+<section>
+  <h2>¿Te suena?</h2>
+  <div class="casos">
+    {casos.map(([img, titulo, texto]) => (
+      <article>
+        <img src={`/s/${img}.png`} alt="" loading="lazy" />
+        <h3>{titulo}</h3>
+        <p>{texto}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  section { background: #fff8ec; }
+  .casos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2.5rem 1.2rem; max-width: 900px; margin: 3.5rem auto 0; }
+  article { background: #fff; border: 3px solid #15213a; border-radius: 2rem; box-shadow: 0 8px 0 #f7358c; padding: 0 1.2rem 1.4rem; }
+  img { height: 100px; margin-top: -50px; rotate: -6deg; }
+  article:nth-child(2) { box-shadow: 0 8px 0 #ffd60a; }
+  article:nth-child(2) img { rotate: 6deg; }
+  h3 { font-size: 1.5rem; line-height: 1.1; margin: .5rem 0; }
+</style>

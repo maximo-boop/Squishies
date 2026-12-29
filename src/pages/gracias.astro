@@ -1,0 +1,45 @@
+---
+import "../styles/global.css";
+const mail = "hola@tudominio.com";
+---
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>¡Gracias por tu compra!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <section>
+    <div class="trio">
+      {["frutilla","sandia","pina"].map((d) => <img src={`/s/${d}.png`} alt="" />)}
+    </div>
+    <h2 id="titulo">¡Gracias!</h2>
+    <p id="estado">Te mandamos el PDF al mail que dejaste. Puede tardar unos minutos.</p>
+    <ol>
+      <li>📩 <b>Revisá tu mail</b>, también spam.</li>
+      <li>🖨️ <b>Imprimí</b> el diseño que más les guste.</li>
+      <li>✂️ <b>Armalo</b> siguiendo la guía.</li>
+    </ol>
+    <a class="btn" href={`mailto:${mail}?subject=No me llegó el PDF`}>No me llegó</a>
+    <p><a href="/">Volver al inicio</a></p>
+  </section>
+</body>
+</html>
+
+<script>
+  if (new URLSearchParams(location.search).get("status") === "pending") {
+    document.querySelector("#titulo").textContent = "¡Ya casi!";
+    document.querySelector("#estado").textContent = "Tu pago está pendiente. Cuando se apruebe, te llega el PDF al mail.";
+  }
+</script>
+
+<style>
+  .trio { display: flex; justify-content: center; gap: 1rem; margin-bottom: 1.5rem; }
+  img { width: 90px; height: 110px; object-fit: contain; }
+  ol { list-style: none; max-width: 420px; margin: 1.5rem auto 2rem; padding: 1.2rem; text-align: left; background: #fff8ec; border: 3px solid #15213a; border-radius: 2rem; }
+  li { padding: .4rem 0; }
+  p { margin-top: 1rem; }
+  a { color: #15213a; }
+  .btn { color: #fff; }
+</style>

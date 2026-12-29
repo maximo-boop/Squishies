@@ -1,0 +1,87 @@
+---
+import "../styles/global.css";
+---
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Comprar Squishies de Verano</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <section>
+    <a href="/">← Volver</a>
+    <h2>¡Ya casi son tuyos!</h2>
+    <div class="caja">
+      <div class="resumen">
+        <div class="trio">{["frutilla","sandia","pina"].map((d) => <img src={`/s/${d}.png`} alt="" />)}</div>
+        <ul>
+          <li>✅ 18 diseños para imprimir</li>
+          <li>🎁 Guía de armado</li>
+          <li>🎁 Diseñá tu squishy</li>
+        </ul>
+        <strong class="precio-actual">$4.900</strong>
+        <p>Pago único</p>
+      </div>
+      <form method="POST" action="/api/comprar">
+        <label for="email">¿A qué mail te lo mandamos?</label>
+        <input id="email" name="email" type="email" autocomplete="email" required placeholder="tu@mail.com" />
+        <label for="email2">Repetilo</label>
+        <input id="email2" type="email" required placeholder="tu@mail.com" />
+        <label class="extra">
+          <input id="extra" name="extra" type="checkbox" value="si" />
+          <span><b>🎨 Sumá los 18 para pintar · $1.500</b><br />Los mismos diseños en blanco y negro.</span>
+        </label>
+        <button class="btn">Ir a pagar</button>
+        <p class="pago">
+          🔒 Pagás seguro con <img class="mp" src="/mercadopago.svg" alt="Mercado Pago" /> Mercado Pago
+          <br />📩 El PDF llega al aprobarse el pago
+        </p>
+      </form>
+    </div>
+  </section>
+</body>
+</html>
+
+<script>
+  const form = document.querySelector("form");
+  const a = document.querySelector("#email");
+  const b = document.querySelector("#email2");
+  const boton = form.querySelector("button");
+  const revisar = () => b.setCustomValidity(a.value === b.value ? "" : "Los mails no coinciden");
+  a.addEventListener("input", revisar);
+  b.addEventListener("input", revisar);
+  form.addEventListener("submit", () => { boton.disabled = true; boton.textContent = "Abriendo Mercado Pago…"; });
+  const extra = document.querySelector("#extra");
+  const total = () => {
+    const base = Date.now() < Date.parse("2027-01-10T23:59:59-03:00") ? 4900 : 6500;
+    boton.disabled = false;
+    boton.textContent = `Ir a pagar $${(base + (extra.checked ? 1500 : 0)).toLocaleString("es-AR")}`;
+  };
+  extra.addEventListener("change", total);
+  window.addEventListener("pageshow", total);
+  
+  if (Date.now() > Date.parse("2027-01-10T23:59:59-03:00")) {
+    document.querySelector(".precio-actual").textContent = "$6.500";
+  }
+</script>
+
+<style>
+  section { max-width: 850px; margin: auto; }
+  a { color: #15213a; font-weight: 700; }
+  h2 { margin-top: 1rem; }
+  .caja { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); background: #fff; border: 6px solid #f7358c; border-radius: 2.5rem; box-shadow: 0 10px 0 #15213a; overflow: hidden; }
+  .resumen { background: #fff8ec; padding: 1.5rem; }
+  .trio { display: flex; justify-content: center; }
+  img { width: 30%; height: 110px; object-fit: contain; }
+  ul { list-style: none; padding: 0; margin: 1rem 0; font-weight: 700; }
+  strong { font-size: 4rem; line-height: 1; color: #f7358c; }
+  form { display: flex; flex-direction: column; justify-content: center; gap: .6rem; padding: 1.5rem; text-align: left; }
+  label { font-weight: 800; }
+  input { font: inherit; padding: .7rem 1rem; border: 3px solid #15213a; border-radius: 2rem; }
+  button { font-family: inherit; cursor: pointer; margin-top: .8rem; }
+  form p { text-align: center; font-size: 1rem; }
+  .extra { display: flex; gap: .7rem; align-items: flex-start; padding: .8rem 1rem; background: #fff8ec; border: 3px dashed #f7358c; border-radius: 1.5rem; font-weight: 500; cursor: pointer; }
+  .extra input { width: 1.4rem; height: 1.4rem; flex: none; accent-color: #f7358c; }
+  .pago .mp { width: auto; height: 28px; vertical-align: middle; }
+</style>

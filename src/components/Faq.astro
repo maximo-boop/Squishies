@@ -1,0 +1,24 @@
+---
+const faq = [
+  ["¿Qué recibo exactamente?", "Un PDF con 18 diseños, la guía de armado y la plantilla para diseñar el propio."],
+  ["¿Cómo y cuándo lo recibo?", "Por mail, cuando se aprueba el pago. Revisá también spam."],
+  ["¿Llega algo por correo a mi casa?", "No. Es digital: lo imprimís vos."],
+  ["¿Necesito impresora?", "Podés usar la tuya o llevar el PDF a una librería."],
+  ["¿Qué materiales hacen falta?", "Hojas A4, tijera, cinta transparente ancha y guata o bolsitas cortadas."],
+  ["¿Para qué edad es?", "De 6 a 12 años, con un adulto para recortar. No apto para menores de 3."],
+  ["¿Puedo imprimirlo más de una vez?", "Sí, las veces que quieras para uso en tu casa."],
+  ["¿Cómo pago?", "Con Mercado Pago."],
+  ["¿Es una suscripción?", "No. Pagás una sola vez."],
+  ["¿Qué pasa si no me llega?", "Escribinos a hola@tudominio.com y te lo reenviamos."],
+];
+---
+<section class="blanco" id="preguntas">
+  <h2>Preguntas</h2>
+  {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+</section>
+<style>
+  details[open] { box-shadow: 0 6px 0 #f7358c; }
+  details p { margin-top: .5rem; }
+  details { border: 3px solid #15213a; max-width: 560px; margin: .7rem auto; text-align: left; background: #fff; border-radius: 1rem; padding: .8rem 1.2rem; }
+  summary { cursor: pointer; font-weight: 700; }
+</style>

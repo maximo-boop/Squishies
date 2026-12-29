@@ -1,0 +1,12 @@
+<a id="aviso" href="#precio">🔥 Lanzamiento: $4.900 hasta el 10/01</a>
+
+<script>
+  if (Date.now() > Date.parse("2027-01-10T23:59:59-03:00")) {
+    document.querySelector("#aviso")?.remove();
+  }
+</script>
+
+<style>
+  a { display: block; padding: .5rem 1rem; background: #ffd60a; color: #15213a; font-weight: 800; text-decoration: none; }
+  @media (max-width: 600px) { a { font-size: .95rem; padding: .35rem .5rem; } }
+</style>

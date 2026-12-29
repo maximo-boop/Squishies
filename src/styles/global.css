@@ -1,0 +1,9 @@
+* { box-sizing: border-box; margin: 0; }
+body { font-family: "Baloo 2", system-ui, sans-serif; background: #aee7fb; color: #15213a; text-align: center; font-size: 1.15rem; line-height: 1.4; }
+header, section { padding: 3rem 1.2rem; }
+.blanco { background: #fff8ec; }
+h1, h2 { font-weight: 800; line-height: 1; paint-order: stroke fill; -webkit-text-stroke: 10px #fff; filter: drop-shadow(0 5px 0 #15213a33); }
+h2 { font-size: clamp(2.3rem, 8vw, 3.5rem); color: #f7358c; margin-bottom: 1.2rem; }
+.blanco h2 { -webkit-text-stroke-color: #ffd60a; }
+.btn { display: inline-block; background: #25b83a; color: #fff; font-size: 1.4rem; font-weight: 800; text-decoration: none; padding: .8rem 1.6rem; border: 4px solid #fff; border-radius: 3rem; box-shadow: 0 6px 0 #15213a; }
+.btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #15213a; }
